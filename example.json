@@ -1,0 +1,43 @@
+{
+  "request": {
+    "ledger": [
+      {
+        "id": "sale",
+        "net_cents": 500
+      },
+      {
+        "id": "refund",
+        "net_cents": -100
+      }
+    ],
+    "settlement": [
+      {
+        "id": "sale",
+        "net_cents": 450
+      },
+      {
+        "id": "adjustment",
+        "net_cents": 10
+      }
+    ],
+    "deposited_cents": 455
+  },
+  "result": {
+    "ledger_cents": 400,
+    "statement_cents": 460,
+    "deposit_variance_cents": -5,
+    "missing": [
+      "refund"
+    ],
+    "unexpected": [
+      "adjustment"
+    ],
+    "changed": [
+      {
+        "id": "sale",
+        "variance_cents": -50
+      }
+    ],
+    "balanced": false
+  }
+}

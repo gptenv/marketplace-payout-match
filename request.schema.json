@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ledger": {
+      "maxItems": 300,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "net_cents": {
+            "type": "integer",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "id",
+          "net_cents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "settlement": {
+      "maxItems": 300,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "net_cents": {
+            "type": "integer",
+            "minimum": -1000000000,
+            "maximum": 1000000000
+          }
+        },
+        "required": [
+          "id",
+          "net_cents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "deposited_cents": {
+      "type": "integer",
+      "minimum": -1000000000,
+      "maximum": 1000000000
+    }
+  },
+  "required": [
+    "ledger",
+    "settlement",
+    "deposited_cents"
+  ],
+  "additionalProperties": false
+}
